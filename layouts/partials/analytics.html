@@ -1,0 +1,8 @@
+{{/* layouts/partials/analytics.html */}}
+<script>
+  (function() {
+    fetch('https://site-metrics.YOUR_SUBDOMAIN.workers.dev/track?page=' +
+      encodeURIComponent(window.location.pathname))
+      .catch(function() {});  // fail silently
+  })();
+</script>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Site Stats</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 2rem; }
+    .count { font-size: 2rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Page Views</h1>
+  <div id="output" class="count">Loading...</div>
+
+  <script>
+    fetch('https://site-metrics.YOUR_SUBDOMAIN.workers.dev/count')
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('output').textContent =
+          'Total: ' + data.count.toLocaleString();
+      })
+      .catch(() => {
+        document.getElementById('output').textContent = 'Error loading stats';
+      });
+  </script>
+</body>
+</html>
